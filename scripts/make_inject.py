@@ -10,7 +10,13 @@ standalone /register/). Eenmalige bron voor de opmaak:
               (terug-knop), zodat de gebruiker op de Confluence-pagina blijft.
 
 Alleen vocab-labels (voor de facetkoppen) en de scoped CSS worden meegebakken
-(bron = data/vocab.yaml). GitHub Pages stuurt 'access-control-allow-origin: *',
+(bron = data/vocab.yaml).
+
+Badges: draait op de pagina ook de gedeelde tags-module van de Twiin site-add-ons
+(git.twiin.nl/site-addons, herkenbaar aan window.TwiinTags), dan worden de .badge-
+labels omgezet naar <span class="tag"> en krijgen ze de algemene tag-opmaak en
+-kleuren van alle Twiin-sites. Zonder die module blijft de eigen .badge-opmaak
+(hieronder in CSS) als terugval. GitHub Pages stuurt 'access-control-allow-origin: *',
 dus de cross-origin fetch mag.
 
 Laden via Scroll 'Custom JavaScript' (IIFE, raw JS zonder <script>-tags):
@@ -84,6 +90,9 @@ CSS = r"""
 .twiin-las .card__summary{color:var(--muted);font-size:.86rem;margin:0;}
 .twiin-las .card__foot{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem;}
 .twiin-las .badge{display:inline-block;padding:.15rem .55rem;border-radius:999px;font-size:.74rem;font-weight:600;line-height:1.5;white-space:nowrap;background:var(--c-grijs-bg,#eceef3);color:var(--c-grijs-fg,#444c5e);}
+/* Scroll Sites-thema heeft een eigen .badge (meldingsbolletje: breedte 0 + :after-bol); hier terugzetten. */
+.twiin-las .badge{position:static;inline-size:auto;block-size:auto;vertical-align:baseline;}
+.twiin-las .badge::after{content:none;display:none;}
 .twiin-las{--c-groen-bg:#e3f6ec;--c-groen-fg:#0f7a43;--c-blauw-bg:#e6effd;--c-blauw-fg:#1857c4;--c-paars-bg:#efe7fb;--c-paars-fg:#6936c9;--c-cyaan-bg:#e0f4f7;--c-cyaan-fg:#0d7a8c;--c-oranje-bg:#fdeede;--c-oranje-fg:#b35c00;--c-geel-bg:#fcf3d6;--c-geel-fg:#8a6a00;--c-rood-bg:#fde7e7;--c-rood-fg:#bb2222;--c-grijs-bg:#eceef3;--c-grijs-fg:#444c5e;}
 .twiin-las .badge--groen{background:var(--c-groen-bg);color:var(--c-groen-fg);}.twiin-las .badge--blauw{background:var(--c-blauw-bg);color:var(--c-blauw-fg);}.twiin-las .badge--paars{background:var(--c-paars-bg);color:var(--c-paars-fg);}.twiin-las .badge--cyaan{background:var(--c-cyaan-bg);color:var(--c-cyaan-fg);}.twiin-las .badge--oranje{background:var(--c-oranje-bg);color:var(--c-oranje-fg);}.twiin-las .badge--geel{background:var(--c-geel-bg);color:var(--c-geel-fg);}.twiin-las .badge--rood{background:var(--c-rood-bg);color:var(--c-rood-fg);}.twiin-las .badge--grijs{background:var(--c-grijs-bg);color:var(--c-grijs-fg);}
 .twiin-las .badges{display:flex;flex-wrap:wrap;gap:.35rem;}
@@ -193,6 +202,12 @@ JS = r"""
     if(!tocEl||!tocEl.parentNode) tocEl=makeTocHost();
     if(tocEl) applyTocDisplay();
   }
+  // Gebruik de gedeelde Twiin-tags (site-add-ons) als die op de pagina draaien.
+  function useSharedTags(root){
+    if(!root||!window.TwiinTags||!window.TwiinTags.apply)return;
+    [].forEach.call(root.querySelectorAll('.badge'),function(b){b.className='tag';});
+    window.TwiinTags.apply(root);
+  }
   function showList(){ if(box&&mainEl)box.replaceChildren(mainEl); showTocFilters(); }
 
   function openDetail(url){
@@ -204,6 +219,7 @@ JS = r"""
       [].forEach.call(art.querySelectorAll('a[href]'),function(a){a.setAttribute('href',absU(a.getAttribute('href')));a.setAttribute('target','_top');a.setAttribute('rel','noopener');});
       var det=document.createElement('div'); det.className='twiin-las';
       var back=document.createElement('button'); back.type='button'; back.className='kaart__back'; back.setAttribute('data-back','1'); back.innerHTML='&larr; Terug naar het register';
+      useSharedTags(art);
       det.appendChild(back); det.appendChild(art);
       if(box)box.replaceChildren(det); hideTocFilters();
       try{window.scrollTo(0,0);}catch(e){}
@@ -260,6 +276,7 @@ JS = r"""
     mainEl=qs('.register__main',reg); filtersEl=qs('.register__filters',reg);
     resultsEl=qs('#pf-results',mainEl); cards=[].slice.call(mainEl.querySelectorAll('.card'));
     [].forEach.call(mainEl.querySelectorAll('.card__link'),function(a){a.setAttribute('href',absU(a.getAttribute('href')));});
+    useSharedTags(mainEl);
     buildFacets(); applyFilter(); wire();
     // Volg Scroll's eigen grid: als de TOC-kolom (her)verschijnt/verdwijnt bij resize of
     // zoom, tonen/verbergen we de filters mee (showTocFilters zet ze in de slot).
