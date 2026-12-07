@@ -5,8 +5,8 @@ soort: "TA"
 slug: "tw-la-ta-001"
 samenvatting: "Technische afspraak over beveiliging op netwerkniveau met TLS 1.3 en wederzijdse authenticatie (mTLS), op basis van PKIoverheid-certificaten, inclusief controle op ingetrokken certificaten via CRL/OCSP."
 permalink: ""
-status: "Normatief"
-ingangsdatum: "2026-04-09"
+status: "Draft"
+ingangsdatum: "2026-05-28"
 ingang_stelselversie: "1.5"
 vervaldatum: ""
 vervaldatum_stelselversie: ""
@@ -19,7 +19,7 @@ conformiteitscriteria: "Verbindingen gebruiken uitsluitend TLS 1.3 met wederzijd
 auteur: ["Working Group TA"]
 autorisator:
   - naam: "VWS programma LDN"
-    datum: "2026-04-09"
+    datum: "-"
 beheerder: ["Twiin"]
 betreft_twiin:
   - titel: "10.4.7 | Network level security: mTLS 1.3"
@@ -38,12 +38,15 @@ betreft_extern:
 relaties: []
 toepassingen: ["MedMij", "AORTA", "NUTS"]
 wijzigingslog:
+  - datum: "2026-12-07"
+    versie: "1.01"
+    wijziging: "Correctie bij herpublicatie ontwikkelsupplement"
   - datum: "2026-04-09"
     versie: "1.0"
     wijziging: "Vastgesteld bij Stelselversie 1.5 (TLS 1.3 verplicht)."
 uitgelicht: true
 prioriteit: 1
-draft: false
+draft: true
 ---
 
 Deze technische afspraak legt de beveiliging van het transportkanaal tussen systemen vast.
