@@ -46,7 +46,7 @@ wijzigingslog:
     wijziging: "Vastgesteld bij Stelselversie 1.5 (TLS 1.3 verplicht)."
 uitgelicht: true
 prioriteit: 1
-draft: true
+draft: false
 ---
 
 Deze technische afspraak legt de beveiliging van het transportkanaal tussen systemen vast.
