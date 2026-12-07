@@ -11,11 +11,11 @@
   </nav>
 
   <header class="kaart__header">
+    <p class="kaart__uid" data-pagefind-meta="uid">{{ .Params.uid }}</p>
     <div class="kaart__badges">
       {{ partial "badge.html" (dict "vocab" "soort" "code" .Params.soort) }}
       {{ partial "badge.html" (dict "vocab" "status" "code" .Params.status) }}
     </div>
-    <p class="kaart__uid" data-pagefind-meta="uid">{{ .Params.uid }}</p>
     <h1 class="kaart__title">{{ .Title }}</h1>
     {{ with .Params.samenvatting }}<p class="kaart__lead">{{ . }}</p>{{ end }}
   </header>
