@@ -84,7 +84,7 @@ CSS = r"""
 .twiin-las .card{display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--shadow);}
 .twiin-las .card__link{color:inherit;display:block;cursor:pointer;}
 .twiin-las .card__link:hover{text-decoration:none;}
-.twiin-las .card__head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem;}
+.twiin-las .card__head{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;margin-bottom:.5rem;}
 .twiin-las .card__uid{font-family:var(--mono);font-size:.72rem;color:var(--muted);}
 .twiin-las .card__title{margin:.1rem 0 .4rem;font-size:1.02rem;line-height:1.3;color:var(--text);}
 .twiin-las .card__summary{color:var(--muted);font-size:.86rem;margin:0;}
